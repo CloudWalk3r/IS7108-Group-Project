@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My profile - QuickBite</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container" style="max-width:640px">
+    <h1>My profile</h1>
+    <form class="card" id="profile-form" novalidate>
+      <h3>Account details</h3>
+      <div id="profile-message"></div>
+      <div class="field"><label>Email</label><input id="email" disabled></div>
+      <div class="field"><label>Role</label><input id="role" disabled></div>
+      <div class="field"><label for="name">Full name</label><input id="name" name="name" required></div>
+      <div class="field"><label for="phone">Mobile number</label><input id="phone" name="phone" required></div>
+      <button class="btn" type="submit">Save changes</button>
+    </form>
+
+    <form class="card" id="password-form" novalidate>
+      <h3>Change password</h3>
+      <div id="password-message"></div>
+      <div class="field"><label for="currentPassword">Current password</label><input id="currentPassword" name="currentPassword" type="password" autocomplete="current-password" required></div>
+      <div class="field"><label for="newPassword">New password</label><input id="newPassword" name="newPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters, letters and numbers" required></div>
+      <button class="btn" type="submit">Change password</button>
+    </form>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages/profile.js"></script>
+</body>
+</html>
