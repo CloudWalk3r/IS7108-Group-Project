@@ -108,7 +108,7 @@ services/
   registry/                 Service Registry
 shared/                     Config, JSON store, validation, errors, events, registry client
 scripts/                    start-all, smoke-test, reset-data, start-delivery2
-docs/                       Contributions, sample REST requests and SOAP envelopes
+docs/                       Sample REST requests and SOAP envelopes
 ```
 
 ## Where the web service technology is
