@@ -87,7 +87,7 @@ Use any future expiry date and any 3-digit CVV. The payment page has one-click b
 
 ## How the code is organised
 
-The project is a small **core** plus **12 feature modules**, one per team member (see [docs/CONTRIBUTIONS.md](docs/CONTRIBUTIONS.md)).
+The project is a small **core** plus **12 feature modules**, one per team member.
 
 - Every API feature is a folder `services/api/features/<name>/` whose `index.js` exports `{ name, requires, routes, seed, init }`. The core server (`services/api/server.js`) loads these folders automatically and skips any feature whose required features are missing.
 - `GET /api/features` lists the installed features. The website uses it to show only the pages and widgets that exist (`frontend/js/layout.js`).

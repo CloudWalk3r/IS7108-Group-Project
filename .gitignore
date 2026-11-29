@@ -1,6 +1,7 @@
 node_modules/
 data/
 commit-scripts/
+docs/CONTRIBUTIONS.md
 *.log
 .env
 .DS_Store

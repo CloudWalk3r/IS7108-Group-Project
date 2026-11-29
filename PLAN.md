@@ -117,7 +117,7 @@ Order status lifecycle: `PENDING_PAYMENT` → (`PAYMENT_FAILED` → retry) → `
 
 ## 3. Work allocation (12 members)
 
-The project is a core plus 12 feature modules. Each member owns one module end-to-end: its web-service part, its pages, and that part of the demo. Files, commits, endpoints and the order in which modules are committed are listed in [docs/CONTRIBUTIONS.md](docs/CONTRIBUTIONS.md). Everyone must be able to explain the order/payment flow in Section 2.
+The project is a core plus 12 feature modules. Each member owns one module end-to-end: its web-service part, its pages, and that part of the demo. Everyone must be able to explain the order/payment flow in Section 2.
 
 | Module | Web service work | Pages |
 |---|---|---|
@@ -159,7 +159,7 @@ Prepare: `npm run reset`, then `npm start`. Open three tabs: website, Service In
 | 2 | System overview | M1 / M4 | Architecture diagram; Inspector's registry panel showing 3 services UP | 2 min |
 | 3 | Web service technology | M2, M3, M4 | Why SOAP for payments (formal contract, banks), REST for delivery/catalogue (lightweight, JSON), registry for discovery | 2 min |
 | 4 | Working demonstration | M5 | Browse, search "kottu", add to cart, choose area (live quote), place order, pay with **declined** card, then **invalid** card (SOAP Fault), then a valid card, watch live tracking, verify payment, cancel a second order to get a refund. Admin: add a menu item, mark it sold-out, delete it | 5 min |
-| 5 | Code explanation | Each member | Each member shows their module's files (listed in `docs/CONTRIBUTIONS.md`), e.g. `frontend/js/api.js`, `features/menu/routes.js`, `delivery/server.js`, `payment.wsdl` + `payment-soap/server.js` + `paymentClient.js`, the payment route in `features/payments/routes.js`, `registry/server.js` + `discovery.js` | 6 min |
+| 5 | Code explanation | Each member | Each member shows their module's files, e.g. `frontend/js/api.js`, `features/menu/routes.js`, `delivery/server.js`, `payment.wsdl` + `payment-soap/server.js` + `paymentClient.js`, the payment route in `features/payments/routes.js`, `registry/server.js` + `discovery.js` | 6 min |
 | 6 | Request/response | M2 / M3 | In the Inspector: expand a REST entry (JSON) and the SOAP `ProcessPayment` entry (XML envelope with header, body and response). Send a raw SOAP request with `docs/requests.http`. Stop the payment service and show the registry marking it DOWN and the friendly 503 | 3 min |
 | 7 | Questions | All | See Section 6 | - |
 
