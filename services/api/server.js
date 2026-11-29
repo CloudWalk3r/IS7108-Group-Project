@@ -96,7 +96,11 @@ for (const feature of loaded) {
 }
 
 app.use('/api', notFound);
-app.use(express.static(path.join(__dirname, '..', '..', 'frontend')));
+
+const FRONTEND_DIR = path.join(__dirname, '..', '..', 'frontend');
+// The home page belongs to the restaurants feature; until it is in the project, send visitors to their profile.
+app.get(['/', '/index.html'], (req, res, next) => (fs.existsSync(path.join(FRONTEND_DIR, 'index.html')) ? next() : res.redirect('/profile.html')));
+app.use(express.static(FRONTEND_DIR));
 app.use(notFound);
 app.use(errorHandler);
 
