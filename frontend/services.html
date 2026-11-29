@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" class="inspector">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service registry - QuickBite</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="inspector">
+  <header id="site-header"></header>
+
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <h1>Service registry</h1>
+        <p class="muted" style="margin:0">Every web service registers itself here on start-up and sends a heartbeat every 10 s. The API looks services up by name instead of using fixed URLs.</p>
+      </div>
+      <div class="row wrap" id="doc-links"></div>
+    </div>
+
+    <div class="stat-grid" id="stats"></div>
+
+    <section class="card">
+      <div class="row between"><h3>Registered instances</h3><span class="small muted" id="updated"></span></div>
+      <div id="services" style="margin-top:12px"><div class="spinner"></div></div>
+    </section>
+
+    <section class="card">
+      <h3>Try load balancing</h3>
+      <p class="small muted">Start a second Delivery Service with <code>npm run start:delivery2</code> (port 4201). Both instances appear above under <strong>delivery-service</strong>, and the registry hands out a random one on each lookup. The tracking page shows which instance answered. Stop one and the registry drops it after its heartbeat expires (30 s).</p>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages/services.js"></script>
+</body>
+</html>
