@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in - QuickBite</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container" style="max-width:480px">
+    <div class="card">
+      <div class="tabs">
+        <button class="tab active" data-tab="login">Log in</button>
+        <button class="tab" data-tab="register">Create account</button>
+      </div>
+
+      <div id="message"></div>
+
+      <form id="login-form" novalidate>
+        <div class="field"><label for="login-email">Email</label><input id="login-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="login-password">Password</label><input id="login-password" name="password" type="password" autocomplete="current-password" required></div>
+        <button class="btn block" type="submit">Log in</button>
+        <div class="alert info small" style="margin-top:16px">
+          <strong>Demo accounts</strong><br>
+          Customer: customer@quickbite.lk / Customer@123<br>
+          Admin: admin@quickbite.lk / Admin@123<br>
+          Rider: rider@quickbite.lk / Rider@123
+        </div>
+      </form>
+
+      <form id="register-form" class="hidden" novalidate>
+        <div class="field"><label for="reg-name">Full name</label><input id="reg-name" name="name" required></div>
+        <div class="field"><label for="reg-email">Email</label><input id="reg-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="reg-phone">Mobile number</label><input id="reg-phone" name="phone" placeholder="+94 77 123 4567" required></div>
+        <div class="field"><label for="reg-password">Password</label><input id="reg-password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters, letters and numbers" required></div>
+        <button class="btn block" type="submit">Create account</button>
+      </form>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages/login.js"></script>
+</body>
+</html>
