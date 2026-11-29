@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin: Reports - QuickBite</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container">
+    <nav id="admin-nav"></nav>
+    <h1>Reports</h1>
+
+    <section class="card">
+      <div class="page-head">
+        <h3 style="margin:0">Sales report</h3>
+        <form class="row wrap" id="sales-form">
+          <label class="small" style="margin:0">From <input type="date" id="from" style="width:auto"></label>
+          <label class="small" style="margin:0">To <input type="date" id="to" style="width:auto"></label>
+          <button class="btn small" type="submit">Run</button>
+        </form>
+      </div>
+      <div id="sales-result"><div class="spinner"></div></div>
+      <div class="row wrap" style="margin-top:12px">
+        <span class="small muted">Download the same report as:</span>
+        <button class="btn small secondary" data-download="application/json">JSON</button>
+        <button class="btn small secondary" data-download="application/xml">XML</button>
+        <button class="btn small secondary" data-download="text/csv">CSV</button>
+        <button class="btn small secondary" id="preview-xml">Preview XML</button>
+      </div>
+      <pre id="xml-preview" class="hidden" style="margin-top:12px;background:#0f172a;color:#e2e8f0;padding:12px;border-radius:10px;max-height:360px;overflow:auto;font-size:0.8rem"></pre>
+      <p class="ws-note" style="margin-top:12px">One endpoint, three representations: <code>GET /api/reports/sales</code> looks at the <code>Accept</code> header (<code>application/json</code>, <code>application/xml</code> or <code>text/csv</code>) and answers in that format. Unsupported types get <code>406 Not Acceptable</code>.</p>
+    </section>
+
+    <section class="card">
+      <div class="page-head">
+        <h3 style="margin:0">Payment reconciliation</h3>
+        <form class="row wrap" id="rec-form">
+          <label class="small" style="margin:0">Date <input type="date" id="rec-date" style="width:auto"></label>
+          <button class="btn small" type="submit">Reconcile</button>
+        </form>
+      </div>
+      <div id="rec-result" class="small muted">Compares QuickBite's paid orders with the SOAP gateway's <code>GetSettlementReport</code> for the chosen day.</div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages/admin-reports.js"></script>
+</body>
+</html>
