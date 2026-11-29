@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" class="inspector">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service Inspector - QuickBite</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="inspector">
+  <header id="site-header"></header>
+
+  <main class="container">
+    <div class="row between wrap">
+      <div>
+        <h1>Service Inspector</h1>
+        <p class="muted" style="margin-top:0">Every request and response exchanged between the browser, the QuickBite API and the other web services, live.</p>
+      </div>
+      <div class="row wrap" id="doc-links"></div>
+    </div>
+
+    <section class="card">
+      <div class="row between wrap">
+        <h3>Request / response log</h3>
+        <div class="row wrap">
+          <div class="chips" style="margin:0" id="proto-filter">
+            <button class="chip active" data-proto="">All</button>
+            <button class="chip" data-proto="REST">REST / JSON</button>
+            <button class="chip" data-proto="SOAP">SOAP / XML</button>
+          </div>
+          <div class="chips" style="margin:0" id="dir-filter">
+            <button class="chip active" data-dir="">Both directions</button>
+            <button class="chip" data-dir="IN">Browser → API</button>
+            <button class="chip" data-dir="OUT">API → services</button>
+          </div>
+          <input type="search" id="log-search" placeholder="Filter by URL or service" style="width:200px;padding:6px 10px" aria-label="Filter log">
+          <label class="checkbox small" style="margin:0"><input type="checkbox" id="live" checked> Live</label>
+          <button class="btn small secondary" id="clear-log">Clear</button>
+        </div>
+      </div>
+      <p class="small muted">Click an entry to see the exact message bodies. <span class="dir IN">IN</span> = a call into the QuickBite REST API (from the browser, or a webhook from the Delivery Service). <span class="dir OUT">OUT</span> = the API calling another web service. Card numbers, CVV, API keys and passwords are masked.</p>
+      <div id="log"><div class="empty">No traffic yet. Use the website in another tab (browse, order, pay) and watch messages appear here.</div></div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages/inspector.js"></script>
+</body>
+</html>
