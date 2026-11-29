@@ -1,0 +1,200 @@
+# Sample requests for the live demo.
+# Open in VS Code / Cursor with the "REST Client" extension and click "Send Request",
+# or copy into Postman. Start the system first with `npm start`.
+
+@api = http://localhost:3000/api
+@delivery = http://localhost:4200/api/v1
+@registry = http://localhost:4000
+
+### 1. Log in (copy the token from the response into @token below)
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "email": "customer@quickbite.lk", "password": "Customer@123" }
+
+###
+@token = paste-token-here
+
+### 2. GET - list restaurants with a search filter
+GET {{api}}/restaurants?search=kottu
+
+### 3. GET - one restaurant with its menu
+GET {{api}}/restaurants/r-kottu-corner
+
+### 4. POST - validation error example (400 with field details)
+POST {{api}}/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "restaurantId": "r-kottu-corner", "items": [] }
+
+### 5. POST - place an order (201 Created)
+POST {{api}}/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "restaurantId": "r-kottu-corner",
+  "items": [
+    { "menuItemId": "m-kottu-corner-1", "quantity": 2 },
+    { "menuItemId": "m-kottu-corner-5", "quantity": 1 }
+  ],
+  "zoneId": "col-03",
+  "address": "25 Flower Road",
+  "customerName": "Demo Customer",
+  "customerPhone": "+94 77 000 0002"
+}
+
+###
+@orderId = paste-order-id-here
+
+### 6. POST - pay (API calls SOAP ProcessPayment, then Delivery Service over REST)
+POST {{api}}/orders/{{orderId}}/payment
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "cardHolderName": "Demo Customer", "cardNumber": "4111 1111 1111 1111", "expiryMonth": 12, "expiryYear": 2028, "cvv": "123" }
+
+### 7. GET - live payment status (API calls SOAP GetPaymentStatus)
+GET {{api}}/orders/{{orderId}}/payment
+Authorization: Bearer {{token}}
+
+### 8. GET - order with live delivery tracking (API asks the Delivery Service)
+GET {{api}}/orders/{{orderId}}/tracking
+Authorization: Bearer {{token}}
+
+### 9. PATCH - cancel (cancels delivery over REST + SOAP RefundPayment)
+PATCH {{api}}/orders/{{orderId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "status": "CANCELLED", "reason": "Demo cancellation" }
+
+### 10. POST - check a promo code
+POST {{api}}/promotions/validate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "code": "WELCOME10", "subtotal": 2500 }
+
+### 11. GET - notifications created from order events
+GET {{api}}/notifications
+Authorization: Bearer {{token}}
+
+### 12. GET - paginated reviews
+GET {{api}}/restaurants/r-kottu-corner/reviews?page=1&limit=3
+
+### 13. POST - review (needs a delivered order from this restaurant)
+POST {{api}}/restaurants/r-kottu-corner/reviews
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "rating": 5, "comment": "Hot and fast" }
+
+### ---------- Rider and admin (log in as rider@quickbite.lk / admin@quickbite.lk) ----------
+@staffToken = paste-rider-or-admin-token-here
+
+### Rider: active deliveries
+GET {{api}}/rider/deliveries
+Authorization: Bearer {{staffToken}}
+
+### Rider: move a delivery forward (the Delivery Service then sends a signed webhook to the API)
+PATCH {{api}}/rider/deliveries/paste-delivery-id-here
+Authorization: Bearer {{staffToken}}
+Content-Type: application/json
+
+{ "status": "PICKED_UP" }
+
+### Admin: content negotiation - the same report as JSON, XML and CSV
+GET {{api}}/reports/sales
+Authorization: Bearer {{staffToken}}
+Accept: application/json
+
+###
+GET {{api}}/reports/sales
+Authorization: Bearer {{staffToken}}
+Accept: application/xml
+
+###
+GET {{api}}/reports/sales
+Authorization: Bearer {{staffToken}}
+Accept: text/csv
+
+### Admin: unsupported type -> 406 Not Acceptable
+GET {{api}}/reports/sales
+Authorization: Bearer {{staffToken}}
+Accept: image/png
+
+### Admin: reconcile today's orders with the SOAP GetSettlementReport
+GET {{api}}/reports/reconciliation
+Authorization: Bearer {{staffToken}}
+
+### Webhook without a valid signature -> 401
+POST {{api}}/webhooks/delivery
+Content-Type: application/json
+X-QuickBite-Signature: sha256=not-a-real-signature
+
+{ "event": "delivery.status_changed", "orderId": "{{orderId}}", "status": "DELIVERED" }
+
+### ---------- Talking to the other services directly ----------
+
+### Service discovery: everything registered
+GET {{registry}}/registry/services
+
+### Service discovery: resolve one service by name
+GET {{registry}}/registry/lookup/payment-service
+
+### Delivery Service: quote
+POST {{delivery}}/quotes
+Content-Type: application/json
+
+{ "pickup": { "lat": 6.893, "lng": 79.8565 }, "zoneId": "nugegoda" }
+
+### SOAP: raw ProcessPayment envelope sent straight to the gateway
+POST http://localhost:4100/soap/payment
+Content-Type: text/xml; charset=utf-8
+SOAPAction: "http://quickbite.lk/payment/ProcessPayment"
+
+< ./soap/ProcessPayment.xml
+
+### SOAP: a request that triggers a SOAP Fault (bad card number)
+POST http://localhost:4100/soap/payment
+Content-Type: text/xml; charset=utf-8
+SOAPAction: "http://quickbite.lk/payment/ProcessPayment"
+
+< ./soap/ProcessPayment-fault.xml
+
+### SOAP: settlement report for one day
+POST http://localhost:4100/soap/payment
+Content-Type: text/xml; charset=utf-8
+SOAPAction: "http://quickbite.lk/payment/GetSettlementReport"
+
+<?xml version="1.0" encoding="utf-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tns="http://quickbite.lk/payment">
+  <soap:Header>
+    <tns:AuthHeader>
+      <tns:merchantId>QUICKBITE-001</tns:merchantId>
+      <tns:apiKey>qb-merchant-key-2026</tns:apiKey>
+    </tns:AuthHeader>
+  </soap:Header>
+  <soap:Body>
+    <tns:GetSettlementReportRequest>
+      <tns:date>2026-11-29</tns:date>
+      <tns:currency>LKR</tns:currency>
+    </tns:GetSettlementReportRequest>
+  </soap:Body>
+</soap:Envelope>
+
+### SOAP: missing AuthHeader -> AUTHENTICATION_FAILED fault
+POST http://localhost:4100/soap/payment
+Content-Type: text/xml; charset=utf-8
+SOAPAction: "http://quickbite.lk/payment/GetPaymentStatus"
+
+<?xml version="1.0" encoding="utf-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tns="http://quickbite.lk/payment">
+  <soap:Body>
+    <tns:GetPaymentStatusRequest>
+      <tns:transactionId>TXN-DOESNOTEXIST</tns:transactionId>
+    </tns:GetPaymentStatusRequest>
+  </soap:Body>
+</soap:Envelope>
