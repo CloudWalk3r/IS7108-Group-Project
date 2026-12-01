@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin: Menu - QuickBite</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container">
+    <nav id="admin-nav"></nav>
+    <div class="page-head">
+      <h1>Menu items</h1>
+      <div class="row">
+        <select id="menu-restaurant" aria-label="Restaurant" style="min-width:220px"></select>
+        <button class="btn" id="add-item">+ Add item</button>
+      </div>
+    </div>
+    <div class="card table-wrap" id="menu-table"><div class="spinner"></div></div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages/admin-menu.js"></script>
+</body>
+</html>
