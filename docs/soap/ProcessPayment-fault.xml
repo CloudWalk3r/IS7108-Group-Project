@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tns="http://quickbite.lk/payment">
+  <soap:Header>
+    <tns:AuthHeader>
+      <tns:merchantId>QUICKBITE-001</tns:merchantId>
+      <tns:apiKey>qb-merchant-key-2026</tns:apiKey>
+    </tns:AuthHeader>
+  </soap:Header>
+  <soap:Body>
+    <tns:ProcessPaymentRequest>
+      <tns:orderId>DEMO-ORDER-002</tns:orderId>
+      <tns:amount>1500.00</tns:amount>
+      <tns:currency>LKR</tns:currency>
+      <tns:cardHolderName>Demo Customer</tns:cardHolderName>
+      <tns:cardNumber>4111111111111112</tns:cardNumber>
+      <tns:expiryMonth>12</tns:expiryMonth>
+      <tns:expiryYear>2028</tns:expiryYear>
+      <tns:cvv>123</tns:cvv>
+    </tns:ProcessPaymentRequest>
+  </soap:Body>
+</soap:Envelope>
