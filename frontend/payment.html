@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment - QuickBite</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container">
+    <h1>Payment</h1>
+    <div class="layout-sidebar">
+      <form class="card" id="payment-form" novalidate>
+        <h3>Card details</h3>
+        <div id="payment-error"></div>
+        <div class="form-grid">
+          <div class="field full"><label for="cardHolderName">Name on card</label><input id="cardHolderName" name="cardHolderName" autocomplete="cc-name" required></div>
+          <div class="field full"><label for="cardNumber">Card number</label><input id="cardNumber" name="cardNumber" inputmode="numeric" autocomplete="cc-number" placeholder="4111 1111 1111 1111" required></div>
+          <div class="field"><label for="expiryMonth">Expiry month</label><input id="expiryMonth" name="expiryMonth" type="number" min="1" max="12" placeholder="MM" required></div>
+          <div class="field"><label for="expiryYear">Expiry year</label><input id="expiryYear" name="expiryYear" type="number" min="2000" max="2100" placeholder="YYYY" required></div>
+          <div class="field"><label for="cvv">CVV</label><input id="cvv" name="cvv" inputmode="numeric" maxlength="4" autocomplete="cc-csc" placeholder="123" required></div>
+        </div>
+        <button class="btn block" type="submit" id="pay-btn" disabled>Pay</button>
+
+        <hr class="divider">
+        <div class="small"><strong>Test cards</strong> <span class="muted">(click to fill)</span></div>
+        <div class="chips" style="margin-top:8px" id="test-cards"></div>
+        <p class="ws-note">Clicking <strong>Pay</strong> sends JSON to <code>POST /api/orders/:id/payment</code>. The server then calls the <strong>SOAP Payment Gateway</strong> operation <code>ProcessPayment</code> with an XML envelope, and books a rider with the <strong>Delivery Service</strong> over REST.</p>
+      </form>
+      <aside class="card sticky" id="payment-summary"><div class="spinner"></div></aside>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages/payment.js"></script>
+</body>
+</html>
