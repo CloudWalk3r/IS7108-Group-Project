@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rider app - QuickBite</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <h1>Rider deliveries</h1>
+        <div class="small muted" id="updated"></div>
+      </div>
+      <label class="checkbox small" style="margin:0"><input type="checkbox" id="show-all"> Show finished deliveries</label>
+    </div>
+    <p class="ws-note">Each button sends <code>PATCH /api/rider/deliveries/:id</code>. The API forwards it to the <strong>Delivery Service</strong> (<code>PATCH /api/v1/deliveries/:id</code>), which then pushes a signed webhook back to the API so the customer's order updates straight away.</p>
+    <div id="jobs" style="margin-top:16px"><div class="spinner"></div></div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages/rider.js"></script>
+</body>
+</html>
