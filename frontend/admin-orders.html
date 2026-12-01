@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin: Orders - QuickBite</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container">
+    <nav id="admin-nav"></nav>
+    <div class="page-head">
+      <h1>Orders &amp; payments</h1>
+      <div class="row">
+        <select id="status-filter" aria-label="Filter by status" style="min-width:180px">
+          <option value="">All statuses</option>
+          <option value="PENDING_PAYMENT">Awaiting payment</option>
+          <option value="PAYMENT_FAILED">Payment failed</option>
+          <option value="CONFIRMED">Confirmed</option>
+          <option value="PICKED_UP">Picked up</option>
+          <option value="ON_THE_WAY">On the way</option>
+          <option value="DELIVERED">Delivered</option>
+          <option value="CANCELLED">Cancelled</option>
+        </select>
+        <button class="btn secondary" id="refresh">Refresh</button>
+      </div>
+    </div>
+    <div class="stat-grid" id="stats"></div>
+    <div class="card table-wrap" id="orders-table"><div class="spinner"></div></div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages/admin-orders.js"></script>
+</body>
+</html>
