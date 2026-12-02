@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My orders - QuickBite</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>My orders</h1>
+      <div class="chips" style="margin:0" id="status-filter">
+        <button class="chip active" data-filter="">All</button>
+        <button class="chip" data-filter="active">Active</button>
+        <button class="chip" data-filter="DELIVERED">Delivered</button>
+        <button class="chip" data-filter="CANCELLED">Cancelled</button>
+      </div>
+    </div>
+    <div id="orders"><div class="spinner"></div></div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages/orders.js"></script>
+</body>
+</html>

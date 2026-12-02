@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - QuickBite</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container">
+    <section id="checkout-view">
+      <h1>Checkout</h1>
+      <div class="layout-sidebar">
+        <div>
+          <div class="card" id="cart-items"></div>
+          <form class="card" id="delivery-form" novalidate>
+            <h3>Delivery details</h3>
+            <div class="form-grid">
+              <div class="field"><label for="customerName">Name</label><input id="customerName" name="customerName" required></div>
+              <div class="field"><label for="customerPhone">Mobile number</label><input id="customerPhone" name="customerPhone" placeholder="+94 77 123 4567" required></div>
+              <div class="field full">
+                <label for="zoneId">Delivery area</label>
+                <select id="zoneId" name="zoneId" required><option value="">Loading areas from Delivery Service…</option></select>
+              </div>
+              <div class="field full"><label for="address">Street address</label><input id="address" name="address" placeholder="House no, street, landmark" required></div>
+              <div class="field full"><label for="notes">Notes for the restaurant (optional)</label><input id="notes" name="notes" placeholder="e.g. less spicy"></div>
+            </div>
+          </form>
+        </div>
+        <aside class="card sticky">
+          <h3>Order summary</h3>
+          <div id="quote-box" class="small muted">Choose a delivery area to get the delivery fee.</div>
+          <hr class="divider">
+          <form id="promo-form" class="row" novalidate>
+            <input id="promoCode" name="promoCode" placeholder="Promo code, e.g. WELCOME10" aria-label="Promo code" style="text-transform:uppercase">
+            <button class="btn small secondary" type="submit">Apply</button>
+          </form>
+          <div id="promo-box" class="small" style="margin-top:6px"></div>
+          <hr class="divider">
+          <div class="totals" id="totals"></div>
+          <div id="checkout-error" style="margin-top:12px"></div>
+          <button class="btn block" id="place-order" style="margin-top:12px">Place order</button>
+          <p class="ws-note" style="margin-top:14px">Delivery fee and ETA come from the <strong>Delivery Service</strong> (REST/JSON) via <code>POST /api/delivery/quotes</code>. Promo codes are checked with <code>POST /api/promotions/validate</code>.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages/cart.js"></script>
+</body>
+</html>
