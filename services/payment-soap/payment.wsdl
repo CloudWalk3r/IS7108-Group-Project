@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  QuickBite Payment Gateway - WSDL 1.1, document/literal, SOAP 1.1 over HTTP.
+  The soap:address placeholder is replaced with the real endpoint address when the service starts.
+-->
+<wsdl:definitions name="PaymentGatewayService"
+    targetNamespace="http://quickbite.lk/payment"
+    xmlns:tns="http://quickbite.lk/payment"
+    xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+    xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+  <!-- ============ 1. TYPES: XML Schema of every message body ============ -->
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://quickbite.lk/payment" elementFormDefault="qualified">
+
+      <!-- SOAP header used to authenticate the merchant (our web app) -->
+      <xsd:element name="AuthHeader">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="merchantId" type="xsd:string"/>
+            <xsd:element name="apiKey" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="ProcessPaymentRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="orderId" type="xsd:string"/>
+            <xsd:element name="amount" type="xsd:decimal"/>
+            <xsd:element name="currency" type="xsd:string"/>
+            <xsd:element name="cardHolderName" type="xsd:string"/>
+            <xsd:element name="cardNumber" type="xsd:string"/>
+            <xsd:element name="expiryMonth" type="xsd:int"/>
+            <xsd:element name="expiryYear" type="xsd:int"/>
+            <xsd:element name="cvv" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="ProcessPaymentResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="transactionId" type="xsd:string"/>
+            <xsd:element name="orderId" type="xsd:string"/>
+            <xsd:element name="status" type="tns:PaymentStatus"/>
+            <xsd:element name="message" type="xsd:string"/>
+            <xsd:element name="amount" type="xsd:decimal"/>
+            <xsd:element name="currency" type="xsd:string"/>
+            <xsd:element name="cardBrand" type="xsd:string"/>
+            <xsd:element name="maskedCardNumber" type="xsd:string"/>
+            <xsd:element name="processedAt" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="GetPaymentStatusRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="transactionId" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="GetPaymentStatusResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="transactionId" type="xsd:string"/>
+            <xsd:element name="orderId" type="xsd:string"/>
+            <xsd:element name="status" type="tns:PaymentStatus"/>
+            <xsd:element name="amount" type="xsd:decimal"/>
+            <xsd:element name="currency" type="xsd:string"/>
+            <xsd:element name="maskedCardNumber" type="xsd:string"/>
+            <xsd:element name="processedAt" type="xsd:string"/>
+            <xsd:element name="refundedAt" type="xsd:string" minOccurs="0"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="RefundPaymentRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="transactionId" type="xsd:string"/>
+            <xsd:element name="reason" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="RefundPaymentResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="refundId" type="xsd:string"/>
+            <xsd:element name="transactionId" type="xsd:string"/>
+            <xsd:element name="status" type="tns:PaymentStatus"/>
+            <xsd:element name="refundedAmount" type="xsd:decimal"/>
+            <xsd:element name="message" type="xsd:string"/>
+            <xsd:element name="refundedAt" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="GetSettlementReportRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="date" type="xsd:string"/>
+            <xsd:element name="currency" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <xsd:complexType name="TransactionSummary">
+        <xsd:sequence>
+          <xsd:element name="transactionId" type="xsd:string"/>
+          <xsd:element name="orderId" type="xsd:string"/>
+          <xsd:element name="status" type="tns:PaymentStatus"/>
+          <xsd:element name="amount" type="xsd:decimal"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <xsd:element name="GetSettlementReportResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="date" type="xsd:string"/>
+            <xsd:element name="currency" type="xsd:string"/>
+            <xsd:element name="approvedCount" type="xsd:int"/>
+            <xsd:element name="approvedAmount" type="xsd:decimal"/>
+            <xsd:element name="declinedCount" type="xsd:int"/>
+            <xsd:element name="refundedCount" type="xsd:int"/>
+            <xsd:element name="refundedAmount" type="xsd:decimal"/>
+            <xsd:element name="netAmount" type="xsd:decimal"/>
+            <xsd:element name="transactions">
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="transaction" type="tns:TransactionSummary" minOccurs="0" maxOccurs="unbounded"/>
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="PaymentFault">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="code" type="xsd:string"/>
+            <xsd:element name="message" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <xsd:simpleType name="PaymentStatus">
+        <xsd:restriction base="xsd:string">
+          <xsd:enumeration value="APPROVED"/>
+          <xsd:enumeration value="DECLINED"/>
+          <xsd:enumeration value="REFUNDED"/>
+        </xsd:restriction>
+      </xsd:simpleType>
+    </xsd:schema>
+  </wsdl:types>
+
+  <!-- ============ 2. MESSAGES: what travels in each direction ============ -->
+  <wsdl:message name="AuthHeaderMessage">
+    <wsdl:part name="AuthHeader" element="tns:AuthHeader"/>
+  </wsdl:message>
+  <wsdl:message name="ProcessPaymentInput">
+    <wsdl:part name="parameters" element="tns:ProcessPaymentRequest"/>
+  </wsdl:message>
+  <wsdl:message name="ProcessPaymentOutput">
+    <wsdl:part name="parameters" element="tns:ProcessPaymentResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetPaymentStatusInput">
+    <wsdl:part name="parameters" element="tns:GetPaymentStatusRequest"/>
+  </wsdl:message>
+  <wsdl:message name="GetPaymentStatusOutput">
+    <wsdl:part name="parameters" element="tns:GetPaymentStatusResponse"/>
+  </wsdl:message>
+  <wsdl:message name="RefundPaymentInput">
+    <wsdl:part name="parameters" element="tns:RefundPaymentRequest"/>
+  </wsdl:message>
+  <wsdl:message name="RefundPaymentOutput">
+    <wsdl:part name="parameters" element="tns:RefundPaymentResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetSettlementReportInput">
+    <wsdl:part name="parameters" element="tns:GetSettlementReportRequest"/>
+  </wsdl:message>
+  <wsdl:message name="GetSettlementReportOutput">
+    <wsdl:part name="parameters" element="tns:GetSettlementReportResponse"/>
+  </wsdl:message>
+  <wsdl:message name="PaymentFaultMessage">
+    <wsdl:part name="fault" element="tns:PaymentFault"/>
+  </wsdl:message>
+
+  <!-- ============ 3. PORT TYPE: the abstract interface (operations) ============ -->
+  <wsdl:portType name="PaymentGatewayPortType">
+    <wsdl:operation name="ProcessPayment">
+      <wsdl:documentation>Authorises and captures a card payment for an order.</wsdl:documentation>
+      <wsdl:input message="tns:ProcessPaymentInput"/>
+      <wsdl:output message="tns:ProcessPaymentOutput"/>
+      <wsdl:fault name="PaymentFault" message="tns:PaymentFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentStatus">
+      <wsdl:documentation>Returns the current state of a transaction.</wsdl:documentation>
+      <wsdl:input message="tns:GetPaymentStatusInput"/>
+      <wsdl:output message="tns:GetPaymentStatusOutput"/>
+      <wsdl:fault name="PaymentFault" message="tns:PaymentFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="RefundPayment">
+      <wsdl:documentation>Refunds a previously approved transaction in full.</wsdl:documentation>
+      <wsdl:input message="tns:RefundPaymentInput"/>
+      <wsdl:output message="tns:RefundPaymentOutput"/>
+      <wsdl:fault name="PaymentFault" message="tns:PaymentFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetSettlementReport">
+      <wsdl:documentation>Daily settlement totals for the merchant, used for reconciliation.</wsdl:documentation>
+      <wsdl:input message="tns:GetSettlementReportInput"/>
+      <wsdl:output message="tns:GetSettlementReportOutput"/>
+      <wsdl:fault name="PaymentFault" message="tns:PaymentFaultMessage"/>
+    </wsdl:operation>
+  </wsdl:portType>
+
+  <!-- ============ 4. BINDING: concrete protocol (SOAP 1.1, document/literal) ============ -->
+  <wsdl:binding name="PaymentGatewayBinding" type="tns:PaymentGatewayPortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="ProcessPayment">
+      <soap:operation soapAction="http://quickbite.lk/payment/ProcessPayment"/>
+      <wsdl:input>
+        <soap:header message="tns:AuthHeaderMessage" part="AuthHeader" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="PaymentFault"><soap:fault name="PaymentFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentStatus">
+      <soap:operation soapAction="http://quickbite.lk/payment/GetPaymentStatus"/>
+      <wsdl:input>
+        <soap:header message="tns:AuthHeaderMessage" part="AuthHeader" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="PaymentFault"><soap:fault name="PaymentFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="RefundPayment">
+      <soap:operation soapAction="http://quickbite.lk/payment/RefundPayment"/>
+      <wsdl:input>
+        <soap:header message="tns:AuthHeaderMessage" part="AuthHeader" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="PaymentFault"><soap:fault name="PaymentFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetSettlementReport">
+      <soap:operation soapAction="http://quickbite.lk/payment/GetSettlementReport"/>
+      <wsdl:input>
+        <soap:header message="tns:AuthHeaderMessage" part="AuthHeader" use="literal"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="PaymentFault"><soap:fault name="PaymentFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+
+  <!-- ============ 5. SERVICE: where the service lives ============ -->
+  <wsdl:service name="PaymentGatewayService">
+    <wsdl:documentation>Simulated bank payment gateway used by the QuickBite web application.</wsdl:documentation>
+    <wsdl:port name="PaymentGatewayPort" binding="tns:PaymentGatewayBinding">
+      <soap:address location="{{SERVICE_URL}}"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
