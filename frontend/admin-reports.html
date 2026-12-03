@@ -32,7 +32,6 @@
         <button class="btn small secondary" id="preview-xml">Preview XML</button>
       </div>
       <pre id="xml-preview" class="hidden" style="margin-top:12px;background:#0f172a;color:#e2e8f0;padding:12px;border-radius:10px;max-height:360px;overflow:auto;font-size:0.8rem"></pre>
-      <p class="ws-note" style="margin-top:12px">One endpoint, three representations: <code>GET /api/reports/sales</code> looks at the <code>Accept</code> header (<code>application/json</code>, <code>application/xml</code> or <code>text/csv</code>) and answers in that format. Unsupported types get <code>406 Not Acceptable</code>.</p>
     </section>
 
     <section class="card">
@@ -43,7 +42,7 @@
           <button class="btn small" type="submit">Reconcile</button>
         </form>
       </div>
-      <div id="rec-result" class="small muted">Compares QuickBite's paid orders with the SOAP gateway's <code>GetSettlementReport</code> for the chosen day.</div>
+      <div id="rec-result" class="small muted">Compares QuickBite's paid orders with the bank's settlement report for the chosen day.</div>
     </section>
   </main>
 

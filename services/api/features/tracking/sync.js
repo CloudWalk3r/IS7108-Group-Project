@@ -14,14 +14,21 @@ const DELIVERY_TO_ORDER_STATUS = {
   DELIVERED: 'DELIVERED',
   CANCELLED: 'CANCELLED',
 };
+const DELIVERY_NOTES = {
+  ASSIGNED: 'Rider assigned',
+  PICKED_UP: 'Your rider has picked up the order',
+  ON_THE_WAY: 'Your rider is on the way',
+  DELIVERED: 'Order delivered. Enjoy your meal!',
+  CANCELLED: 'Delivery cancelled',
+};
 
 /** Applies a delivery status (from polling or a webhook) to the order. */
-function applyDeliveryStatus(order, deliveryStatus, extra = {}, source = 'tracking') {
+function applyDeliveryStatus(order, deliveryStatus, extra = {}) {
   const status = DELIVERY_TO_ORDER_STATUS[deliveryStatus];
   if (!status || !ACTIVE_STATUSES.includes(order.status)) return order;
   const deliveryInfo = { ...order.delivery, ...extra, status: deliveryStatus };
   if (status === order.status) return db.update('orders', order.id, { delivery: deliveryInfo });
-  return setStatus(order, status, `Delivery status: ${deliveryStatus} (${source})`, { delivery: deliveryInfo });
+  return setStatus(order, status, DELIVERY_NOTES[deliveryStatus], { delivery: deliveryInfo });
 }
 
 /** Polls the Delivery Service (REST GET) for the latest state of the order's delivery. */
@@ -34,7 +41,7 @@ async function syncOrder(order) {
       secondsRemaining: live.secondsRemaining,
       riderLocation: live.riderLocation,
       servedBy: live.servedBy,
-    }, 'polling');
+    });
   } catch {
     return { ...order, trackingUnavailable: true };
   }
