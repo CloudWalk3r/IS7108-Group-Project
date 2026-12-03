@@ -60,5 +60,7 @@ async function load() {
   }
 }
 
-load();
-setInterval(load, REFRESH_MS);
+if (requireRole('admin')) {
+  load();
+  setInterval(load, REFRESH_MS);
+}

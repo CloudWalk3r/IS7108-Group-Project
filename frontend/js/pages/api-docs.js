@@ -100,4 +100,4 @@ async function init() {
   }
 }
 
-init();
+if (requireRole('admin')) init();

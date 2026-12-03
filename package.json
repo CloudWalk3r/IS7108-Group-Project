@@ -8,12 +8,12 @@
     "node": ">=18"
   },
   "scripts": {
-    "start": "node scripts/start-all.js",
-    "start:registry": "node services/registry/server.js",
-    "start:payment": "node services/payment-soap/server.js",
-    "start:delivery": "node services/delivery/server.js",
-    "start:delivery2": "node scripts/start-delivery2.js",
-    "start:api": "node services/api/server.js",
+    "start": "node init && node scripts/start-all.js",
+    "start:registry": "node init && node services/registry/server.js",
+    "start:payment": "node init && node services/payment-soap/server.js",
+    "start:delivery": "node init && node services/delivery/server.js",
+    "start:delivery2": "node init && node scripts/start-delivery2.js",
+    "start:api": "node init && node services/api/server.js",
     "reset": "node scripts/reset-data.js",
     "smoke": "node scripts/smoke-test.js"
   },
