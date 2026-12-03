@@ -35,7 +35,7 @@ webhookRouter.post('/delivery', (req, res) => {
   if (!order) throw new HttpError(404, `Unknown order ${orderId}`);
   if (order.delivery && deliveryId && order.delivery.id !== deliveryId) throw new HttpError(409, 'Delivery does not belong to this order');
 
-  const updated = applyDeliveryStatus(order, status, {}, 'webhook');
+  const updated = applyDeliveryStatus(order, status);
   // 200 tells the Delivery Service the event was received, so it will not retry.
   res.json({ received: true, orderStatus: updated.status });
 });

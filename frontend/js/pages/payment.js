@@ -6,8 +6,8 @@ const TEST_CARDS = [
   { label: 'Mastercard - approved', cardNumber: '5555 5555 5555 4444', expiryYear: nextYear },
   { label: 'Declined by bank', cardNumber: '4000 0000 0000 0002', expiryYear: nextYear },
   { label: 'Insufficient funds', cardNumber: '4000 0000 0000 9995', expiryYear: nextYear },
-  { label: 'Invalid number (SOAP Fault)', cardNumber: '4111 1111 1111 1112', expiryYear: nextYear },
-  { label: 'Expired card (SOAP Fault)', cardNumber: '4111 1111 1111 1111', expiryYear: 2020 },
+  { label: 'Invalid card number', cardNumber: '4111 1111 1111 1112', expiryYear: nextYear },
+  { label: 'Expired card', cardNumber: '4111 1111 1111 1111', expiryYear: 2020 },
 ];
 
 /** Where to send the customer after paying: the tracking page if it exists. */
@@ -57,7 +57,7 @@ async function pay(e) {
 
   errorBox.innerHTML = '';
   button.disabled = true;
-  button.textContent = 'Contacting payment gateway…';
+  button.textContent = 'Processing payment…';
   try {
     // POST /api/orders/:id/payment -> server calls SOAP ProcessPayment, then books delivery over REST
     const { order } = await api.post(`/orders/${encodeURIComponent(currentOrder.id)}/payment`, body);
