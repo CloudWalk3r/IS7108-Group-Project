@@ -123,4 +123,4 @@ document.getElementById('log-search').addEventListener('input', (e) => {
   renderLog();
 });
 
-pollLog();
+if (requireRole('admin')) pollLog();

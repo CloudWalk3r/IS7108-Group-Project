@@ -32,11 +32,11 @@ function renderStepper(order) {
 function renderDelivery(order) {
   const d = order.delivery;
   if (!d) return '';
-  const remaining = d.secondsRemaining ? `${Math.ceil(d.secondsRemaining / 60)} min (demo speed)` : '';
+  const remaining = d.secondsRemaining ? `about ${Math.ceil(d.secondsRemaining / 60)} min` : '';
   return `
     <div class="card">
-      <div class="row between"><h3>Delivery</h3><span class="small muted mono">${escapeHtml(d.id)}</span></div>
-      ${order.trackingUnavailable ? '<div class="alert error">Live tracking is temporarily unavailable (Delivery Service unreachable).</div>' : ''}
+      <h3>Delivery</h3>
+      ${order.trackingUnavailable ? '<div class="alert error">Live tracking is temporarily unavailable. We will keep trying.</div>' : ''}
       <div class="row" style="margin:10px 0">
         <div class="restaurant-icon" style="width:48px;height:48px;font-size:1.6rem">🛵</div>
         <div>
@@ -50,10 +50,7 @@ function renderDelivery(order) {
           <span>${escapeHtml(order.restaurantName)}</span>
           <span>${order.status === 'DELIVERED' ? 'Delivered' : remaining ? `Arriving in ${remaining}` : ''}</span>
           <span>${escapeHtml(order.zone.name)}</span>
-        </div>
-        ${d.riderLocation ? `<div class="small muted" style="margin-top:6px">Rider location: <span class="mono">${d.riderLocation.lat}, ${d.riderLocation.lng}</span></div>` : ''}
-        ${d.servedBy ? `<div class="small muted">Answered by delivery instance <span class="mono">${escapeHtml(d.servedBy)}</span></div>` : ''}`}
-      <p class="ws-note" style="margin-top:12px">This page polls <code>GET /api/orders/${escapeHtml(order.id)}/tracking</code>; the API asks the Delivery Service <code>GET /api/v1/deliveries/${escapeHtml(d.id)}</code>. Status changes are also pushed to the API by a signed webhook.</p>
+        </div>`}
     </div>`;
 }
 
@@ -69,7 +66,7 @@ function renderPayment(order) {
         ${p.refundId ? `<div class="muted">Refund <span class="mono">${escapeHtml(p.refundId)}</span></div>` : ''}
         <div class="muted">${escapeHtml(p.message || '')}</div>
       </div>
-      <button class="btn small secondary" id="verify-payment" style="margin-top:10px">Verify with bank (SOAP GetPaymentStatus)</button>
+      <button class="btn small secondary" id="verify-payment" style="margin-top:10px">Check payment status</button>
       <div id="verify-result" class="small" style="margin-top:8px"></div>
     </div>`;
 }
@@ -133,11 +130,11 @@ function renderDetail(order) {
 
 async function verifyPayment(order) {
   const out = document.getElementById('verify-result');
-  out.textContent = 'Asking the payment gateway…';
+  out.textContent = 'Checking with your bank…';
   try {
     // GET /api/orders/:id/payment -> server calls SOAP GetPaymentStatus
     const { payment } = await api.get(`/orders/${encodeURIComponent(order.id)}/payment`);
-    out.innerHTML = `Gateway says: ${statusBadge(payment.status)} ${money(payment.amount)} ${payment.refundedAt ? `· refunded ${formatDate(payment.refundedAt)}` : ''}`;
+    out.innerHTML = `Bank status: ${statusBadge(payment.status)} ${money(payment.amount)} ${payment.refundedAt ? `· refunded ${formatDate(payment.refundedAt)}` : ''}`;
   } catch (err) {
     out.innerHTML = errorAlert(err);
   }

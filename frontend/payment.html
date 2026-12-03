@@ -28,7 +28,6 @@
         <hr class="divider">
         <div class="small"><strong>Test cards</strong> <span class="muted">(click to fill)</span></div>
         <div class="chips" style="margin-top:8px" id="test-cards"></div>
-        <p class="ws-note">Clicking <strong>Pay</strong> sends JSON to <code>POST /api/orders/:id/payment</code>. The server then calls the <strong>SOAP Payment Gateway</strong> operation <code>ProcessPayment</code> with an XML envelope, and books a rider with the <strong>Delivery Service</strong> over REST.</p>
       </form>
       <aside class="card sticky" id="payment-summary"><div class="spinner"></div></aside>
     </div>

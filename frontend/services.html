@@ -11,6 +11,7 @@
   <header id="site-header"></header>
 
   <main class="container">
+    <nav id="admin-nav"></nav>
     <div class="page-head">
       <div>
         <h1>Service registry</h1>
@@ -28,7 +29,7 @@
 
     <section class="card">
       <h3>Try load balancing</h3>
-      <p class="small muted">Start a second Delivery Service with <code>npm run start:delivery2</code> (port 4201). Both instances appear above under <strong>delivery-service</strong>, and the registry hands out a random one on each lookup. The tracking page shows which instance answered. Stop one and the registry drops it after its heartbeat expires (30 s).</p>
+      <p class="small muted">Start a second Delivery Service with <code>npm run start:delivery2</code> (port 4201). Both instances appear above under <strong>delivery-service</strong>, and the registry hands out a random one on each lookup. The Inspector shows which instance each call went to. Stop one and the registry drops it after its heartbeat expires (30 s).</p>
     </section>
   </main>
 

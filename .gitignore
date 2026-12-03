@@ -3,6 +3,6 @@ data/
 commit-scripts/
 docs/CONTRIBUTIONS.md
 *.log
-.env
 .DS_Store
 Thumbs.db
+config.bat

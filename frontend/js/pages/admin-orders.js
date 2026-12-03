@@ -18,7 +18,7 @@ async function checkWithGateway(btn) {
   try {
     // GET /api/orders/:id/payment -> SOAP GetPaymentStatus
     const { payment } = await api.get(`/orders/${encodeURIComponent(btn.dataset.verify)}/payment`);
-    cell.innerHTML = `${statusBadge(payment.status)}<div class="small muted">gateway confirmed</div>`;
+    cell.innerHTML = `${statusBadge(payment.status)}<div class="small muted">confirmed by the bank</div>`;
   } catch (err) {
     toast(err.message, 'error');
     btn.disabled = false;
@@ -26,7 +26,7 @@ async function checkWithGateway(btn) {
 }
 
 async function cancelOrder(id) {
-  if (!confirm('Cancel this order? Paid orders are refunded through the SOAP payment gateway.')) return;
+  if (!confirm("Cancel this order? Paid orders are refunded to the customer's card.")) return;
   try {
     // PATCH /api/orders/:id { status: "CANCELLED" } -> REST cancel delivery + SOAP RefundPayment
     await api.patch(`/orders/${encodeURIComponent(id)}`, { status: 'CANCELLED', reason: 'Cancelled by restaurant/admin' });
@@ -63,7 +63,7 @@ async function loadOrders() {
               <td>${money(o.total)}${o.discount ? `<div class="small muted">promo ${escapeHtml(o.promoCode)}</div>` : ''}</td>
               <td>${statusBadge(o.status)}</td>
               <td>${o.payment
-                ? `${statusBadge(o.payment.status)}<div class="small muted mono">${escapeHtml(o.payment.transactionId)}</div><button class="link-btn" data-verify="${o.id}">Check with gateway</button>`
+                ? `${statusBadge(o.payment.status)}<div class="small muted mono">${escapeHtml(o.payment.transactionId)}</div><button class="link-btn" data-verify="${o.id}">Check with bank</button>`
                 : '<span class="muted small">—</span>'}</td>
               <td class="small">${formatDate(o.createdAt)}</td>
               <td>${CANCELLABLE.includes(o.status) ? `<button class="btn small danger" data-cancel="${o.id}">Cancel</button>` : ''}</td>

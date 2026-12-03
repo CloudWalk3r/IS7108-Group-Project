@@ -8,17 +8,18 @@ const PAGES = [
   { href: 'orders.html', label: 'My Orders', feature: 'checkout', login: true },
   { href: 'rider.html', label: 'Rider', feature: 'delivery', roles: ['rider', 'admin'] },
   { href: 'admin', label: 'Admin', roles: ['admin'] },
-  { href: 'services.html', label: 'Services', feature: 'discovery' },
-  { href: 'inspector.html', label: 'Inspector', feature: 'inspector' },
-  { href: 'api-docs.html', label: 'API Docs', feature: 'inspector' },
 ];
 
+// Developer tools (registry, traffic inspector, API docs) are admin tabs, not public pages.
 const ADMIN_PAGES = [
   { href: 'admin-restaurants.html', label: 'Restaurants', feature: 'restaurants' },
   { href: 'admin-menu.html', label: 'Menu', feature: 'menu' },
   { href: 'admin-promotions.html', label: 'Promotions', feature: 'promotions' },
   { href: 'admin-orders.html', label: 'Orders', feature: 'payments' },
   { href: 'admin-reports.html', label: 'Reports', feature: 'reports' },
+  { href: 'services.html', label: 'Services', feature: 'discovery' },
+  { href: 'inspector.html', label: 'Inspector', feature: 'inspector' },
+  { href: 'api-docs.html', label: 'API Docs', feature: 'inspector' },
 ];
 
 // Optional UI pieces owned by other features; loaded only when the feature exists.
@@ -63,7 +64,7 @@ function renderHeader() {
     if (page.href !== 'admin') return { ...page, active: current === page.href };
     const adminPages = availableAdminPages();
     if (!adminPages.length) return null;
-    return { href: adminPages[0].href, label: page.label, active: current.startsWith('admin-') };
+    return { href: adminPages[0].href, label: page.label, active: adminPages.some((p) => p.href === current) };
   }).filter(Boolean);
 
   header.className = 'site-header';

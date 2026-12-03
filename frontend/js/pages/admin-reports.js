@@ -83,7 +83,7 @@ async function previewXml() {
 async function reconcile(e) {
   if (e) e.preventDefault();
   const box = document.getElementById('rec-result');
-  box.innerHTML = 'Asking the payment gateway for its settlement report…';
+  box.innerHTML = 'Fetching the bank\'s settlement report…';
   try {
     // GET /api/reports/reconciliation?date= -> SOAP GetSettlementReport + comparison with our orders
     const r = await api.get(`/reports/reconciliation?date=${document.getElementById('rec-date').value}`);
@@ -91,7 +91,7 @@ async function reconcile(e) {
       <div class="row" style="margin:6px 0 12px">${r.matched ? '<span class="badge green">Everything matches</span>' : `<span class="badge red">${r.differences.length} difference(s)</span>`}</div>
       <div class="grid grid-2">
         <div>
-          <h4>Payment gateway (SOAP)</h4>
+          <h4>Bank settlement</h4>
           ${table(['', ''], [
             ['Approved', `${r.gateway.approvedCount} · ${money(r.gateway.approvedAmount)}`],
             ['Declined', r.gateway.declinedCount],

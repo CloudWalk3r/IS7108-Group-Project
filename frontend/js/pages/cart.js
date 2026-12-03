@@ -69,7 +69,7 @@ async function updateQuote() {
     box.textContent = 'Choose a delivery area to get the delivery fee.';
     return;
   }
-  box.innerHTML = 'Getting a quote from the Delivery Service…';
+  box.innerHTML = 'Calculating the delivery fee…';
   try {
     // POST /api/delivery/quotes { restaurantId, zoneId } -> { quote: { fee, etaMinutes, distanceKm, deliverable } }
     const { quote } = await api.post('/delivery/quotes', { restaurantId: cart.restaurant.id, zoneId });
